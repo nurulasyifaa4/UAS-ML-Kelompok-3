@@ -1,0 +1,10 @@
+# Dataset & archive files (terlalu besar untuk GitHub)
+dataset-apel-2kelas/
+dataset-apel-2kelas-balanced/
+*.zip
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+venv/

@@ -24,9 +24,9 @@ def predict():
     image = Image.open(file.stream).convert("RGB")
 
     try:
-        conf_threshold = float(request.form.get("conf", 0.45))
+        conf_threshold = float(request.form.get("conf", 0.80))
     except (TypeError, ValueError):
-        conf_threshold = 0.45
+        conf_threshold = 0.80
     conf_threshold = max(0.1, min(0.95, conf_threshold))
 
     # Jalankan deteksi YOLOv8

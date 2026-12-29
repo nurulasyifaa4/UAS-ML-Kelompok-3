@@ -39,7 +39,6 @@ class ApelController extends Controller
     {
         $request->validate([
             'image' => ['required', 'image', 'mimes:jpeg,jpg,png,webp', 'max:10240'],
-            'conf' => ['nullable', 'numeric', 'min:10', 'max:95'],
         ], [
             'image.required' => 'Silakan pilih gambar apel terlebih dahulu.',
             'image.image' => 'File yang diunggah harus berupa gambar.',
@@ -48,8 +47,6 @@ class ApelController extends Controller
         ]);
 
         $file = $request->file('image');
-        $confPercent = (float) $request->input('conf', 45);
-        $confThreshold = round($confPercent / 100, 2);
         $apiUrl = rtrim(env('APPLE_API_URL', 'http://127.0.0.1:5000'), '/');
 
         try {
@@ -60,7 +57,7 @@ class ApelController extends Controller
                     $file->getClientOriginalName()
                 )
                 ->post($apiUrl . '/predict', [
-                    'conf' => (string) $confThreshold,
+                    'conf' => '0.80',
                 ]);
         } catch (ConnectionException $e) {
             return back()
@@ -80,7 +77,6 @@ class ApelController extends Controller
         return view('deteksi', [
             'result' => $result,
             'originalName' => $file->getClientOriginalName(),
-            'confPercent' => (int) $confPercent,
         ]);
     }
 }

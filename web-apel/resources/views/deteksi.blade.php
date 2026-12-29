@@ -79,34 +79,6 @@
         color: var(--muted);
     }
 
-    .slider-box {
-        margin-top: 22px;
-        padding: 14px 18px;
-        background: #fafaf9;
-        border: 1px solid var(--border);
-        border-radius: 16px;
-        text-align: center;
-    }
-    .slider-row {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        flex-wrap: wrap;
-        font-size: 0.92rem;
-        font-weight: 600;
-        color: var(--text);
-    }
-    .slider-row input[type="range"] {
-        width: 200px;
-        accent-color: var(--primary);
-        cursor: pointer;
-    }
-    .slider-help {
-        font-size: 0.82rem;
-        color: var(--muted);
-        margin-top: 4px;
-    }
     .actions {
         margin-top: 22px;
         display: flex;
@@ -270,15 +242,6 @@
                 <div class="preview-filename" id="previewName"></div>
             </div>
 
-            <div class="slider-box">
-                <div class="slider-row">
-                    <label for="confRange">Tingkat Ketelitian AI:</label>
-                    <input type="range" id="confRange" name="conf" min="10" max="90" step="5" value="{{ $confPercent ?? 45 }}">
-                    <strong id="confValue">{{ $confPercent ?? 45 }}%</strong>
-                </div>
-                <div class="slider-help">Semakin tinggi nilainya, AI hanya menampilkan tanda busuk yang benar-benar jelas terlihat.</div>
-            </div>
-
             <div class="actions">
                 <button type="submit" class="btn btn-primary" id="submitBtn">Periksa Apel Sekarang</button>
             </div>
@@ -325,7 +288,7 @@
                     @else
                         <div class="verdict-title">Tidak Ada Objek Terdeteksi</div>
                         <div class="verdict-desc">
-                            Tidak ditemukan apel atau tanda kebusukan pada tingkat ketelitian {{ $confPercent ?? 45 }}%.
+                            Tidak ditemukan apel atau tanda kebusukan pada tingkat ketelitian 80%.
                         </div>
                     @endif
                 </div>
@@ -366,8 +329,7 @@
                         </div>
                     @else
                         <p class="empty-state">
-                            Tidak ada objek yang terdeteksi pada tingkat ketelitian <strong>{{ $confPercent ?? 45 }}%</strong>.<br><br>
-                            Coba turunkan slider <em>Tingkat Ketelitian AI</em> lalu periksa ulang jika ada apel yang terlewat.
+                            Tidak ada objek yang terdeteksi pada tingkat ketelitian <strong>80%</strong>. Pastikan foto apel terlihat jelas dan memiliki pencahayaan yang cukup.
                         </p>
                     @endif
                 </div>
@@ -385,14 +347,6 @@
     const previewName = document.getElementById('previewName');
     const detectForm = document.getElementById('detectForm');
     const submitBtn = document.getElementById('submitBtn');
-    const confRange = document.getElementById('confRange');
-    const confValue = document.getElementById('confValue');
-
-    if (confRange && confValue) {
-        confRange.addEventListener('input', () => {
-            confValue.textContent = confRange.value + '%';
-        });
-    }
 
     function showPreview(file) {
         if (!file) return;
